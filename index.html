@@ -4,12 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>DetailDesk – przenieśliśmy się</title>
+    <title>ARC Detailing – rezerwacje</title>
     <script>
-      // Stary adres arc-app.arcdetailing.pl → detaildesk.pl (ta sama ścieżka, parametry i #)
-      location.replace('https://detaildesk.pl' + location.pathname + location.search + location.hash);
+      // Stare adresy ARC → DetailDesk (zachowuje parametry i #):
+      //  rezerwacje.arcdetailing.pl/            → detaildesk.pl/arc-detailing
+      //  */umow/                                → detaildesk.pl/arc-detailing (lub studio z ?s=)
+      //  */zlecenie/?t=…, */prywatnosc/        → detaildesk.pl/… (strony klienta)
+      //  arc-app.arcdetailing.pl/#/… (aplikacja) → app.detaildesk.pl/#/…
+      (function () {
+        var SITE = 'https://detaildesk.pl', APP = 'https://app.detaildesk.pl';
+        var path = location.pathname, q = new URLSearchParams(location.search), target;
+        if (/^\/zlecenie\//.test(path) || /^\/prywatnosc\//.test(path)) target = SITE + path + location.search;
+        else if (/^\/umow\//.test(path)) target = SITE + '/' + (q.get('s') || 'arc-detailing');
+        else if (location.hostname.indexOf('rezerwacje.') === 0) target = SITE + '/arc-detailing';
+        else target = APP + path + location.search + location.hash;
+        location.replace(target);
+      })();
     </script>
     <style>body{background:#0E0F11;color:#F2F2F0;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#C9A45C}</style>
   </head>
-  <body><p>Przenieśliśmy się na <a href="https://detaildesk.pl">detaildesk.pl</a>…</p></body>
+  <body><p>Przekierowuję… <a href="https://detaildesk.pl/arc-detailing">Rezerwacje ARC Detailing</a></p></body>
 </html>

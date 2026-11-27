@@ -1,3 +1,4 @@
-# arc-app-redirect
+# Przekierowania ARC Detailing
 
-Przekierowanie starego adresu arc-app.arcdetailing.pl na detaildesk.pl (zachowuje ścieżkę, parametry i #).
+Statyczne przekierowania starych adresów ARC na DetailDesk (rezerwacje.arcdetailing.pl i arc-app.arcdetailing.pl).
+Plik CNAME ustala domenę tego repozytorium.
